@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include "CoreMinimal.h"
@@ -8,6 +9,7 @@ class UChunkObstacleSet;
 class UInstancedStaticMeshComponent;
 class UStaticMesh;
 class UStaticMeshComponent;
+class UMaterialInterface;
 
 UCLASS()
 class PROYECTSURVIVAL_API AChunkManager : public AActor
@@ -25,6 +27,9 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<UStaticMesh> GroundMesh;
+
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<UMaterialInterface> GroundMaterial;
 
 	UPROPERTY(EditAnywhere)
 	float ChunkSize = 3000.f;
@@ -45,10 +50,14 @@ public:
 	int32 ChunksPerTick = 1;
 
 private:
-	using FChunkComps = TArray<TPair<int32, UInstancedStaticMeshComponent*>>;
+
+	using FChunkComps =
+		TArray<TPair<int32, UInstancedStaticMeshComponent*>>;
 
 	void BuildChunk(const FIntPoint& Coord);
+
 	void ReleaseChunk(FChunkComps& Comps);
+
 	UInstancedStaticMeshComponent* AcquireComp(int32 TypeIndex);
 
 	UPROPERTY(VisibleAnywhere)
@@ -58,5 +67,6 @@ private:
 	TObjectPtr<UStaticMeshComponent> Floor;
 
 	TMap<FIntPoint, FChunkComps> Loaded;
+
 	TMap<int32, TArray<UInstancedStaticMeshComponent*>> Pools;
 };
