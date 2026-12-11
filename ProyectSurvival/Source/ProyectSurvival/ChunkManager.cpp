@@ -1,4 +1,3 @@
-
 #include "ChunkManager.h"
 #include "ChunkObstacleSet.h"
 
@@ -128,14 +127,14 @@ void AChunkManager::Tick(float DeltaSeconds)
 	}
 
 	Missing.Sort([&Cur](const FIntPoint& A, const FIntPoint& B)
-	{
-		return (A - Cur).SizeSquared() <
-			   (B - Cur).SizeSquared();
-	});
+		{
+			return (A - Cur).SizeSquared() <
+				(B - Cur).SizeSquared();
+		});
 
 	for (int32 i = 0;
-		 i < Missing.Num() && i < ChunksPerTick;
-		 ++i)
+		i < Missing.Num() && i < ChunksPerTick;
+		++i)
 	{
 		BuildChunk(Missing[i]);
 	}
@@ -170,7 +169,7 @@ void AChunkManager::BuildChunk(const FIntPoint& Coord)
 				GetTypeHash(Coord),
 				GetTypeHash(WorldSeed)
 			)
-		)
+			)
 	);
 
 	const int32 Cells = ObstacleSet->CellsPerSide;
@@ -310,10 +309,16 @@ UInstancedStaticMeshComponent* AChunkManager::AcquireComp(int32 TypeIndex)
 
 	Comp->SetStaticMesh(T.Mesh);
 
+	// Apply the per-type material, if one was set in the data asset.
+	if (T.MaterialOverride)
+	{
+		Comp->SetMaterial(0, T.MaterialOverride);
+	}
+
 	Comp->SetCollisionProfileName(
 		T.bBlocksMovement
-			? TEXT("BlockAll")
-			: TEXT("NoCollision")
+		? TEXT("BlockAll")
+		: TEXT("NoCollision")
 	);
 
 	Comp->SetCanEverAffectNavigation(false);
