@@ -1,9 +1,9 @@
-
 #pragma once
 
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
 #include "Engine/StaticMesh.h"
+#include "Materials/MaterialInterface.h"
 #include "ChunkObstacleSet.generated.h"
 
 USTRUCT(BlueprintType)
@@ -13,6 +13,9 @@ struct FObstacleType
 
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<UStaticMesh> Mesh;
+
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<UMaterialInterface> MaterialOverride;
 
 	UPROPERTY(EditAnywhere, meta = (ClampMin = "0"))
 	float Weight = 1.f;
